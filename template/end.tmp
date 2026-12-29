@@ -15,6 +15,7 @@ const greenIcon = new LeafIcon({iconUrl: 'images/marker-icon-green.png'});
 const redIcon = new LeafIcon({iconUrl: 'images/marker-icon-red.png'});
 const blackIcon = new LeafIcon({iconUrl: 'images/marker-icon-black.png'});
 const turIcon = new LeafIcon({iconUrl: 'images/marker-icon-tur.png'});
+const orangeIcon = new LeafIcon({iconUrl: 'images/marker-icon-orange.png'});
 
 hwnArr = []
 for (i = 0; i < hwn_old.length; i++) {
@@ -43,6 +44,12 @@ for (i = 0; i < touringen.length; i++) {
 }
 const touringenGroup = L.layerGroup(touringenArr);
 
+sSchweizArr = []
+for (i = 0; i < wanderpass_saechsische_schweiz.length; i++) {
+    sSchweizArr[i] = L.marker([wanderpass_saechsische_schweiz[i].lat, wanderpass_saechsische_schweiz[i].lng], {icon: orangeIcon}).bindPopup(wanderpass_saechsische_schweiz[i].title);
+}
+const sSchweizGroup = L.layerGroup(sSchweizArr);
+
 map.addLayer(walkGroup)
 map.addLayer(hwn1Group)
 
@@ -55,6 +62,7 @@ const overlayMaps = {
     "Burgen und Schloesser": bnsGroup,
     "Kloster": knsGroup,
     "Touringen": touringenGroup,
+    "Säschiche Schweiz": sSchweizGroup,
 };
 
 const layerControl = L.control.layers(null, overlayMaps).addTo(map);
